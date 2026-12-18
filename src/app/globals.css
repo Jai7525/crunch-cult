@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-char: #141210;
+  --color-ash: #1F1B18;
+  --color-crunch: #FF6A1A;
+  --color-gold: #FFC22E;
+  --color-cream: #FFF4E3;
+  --color-chilli: #D62828;
+  --color-leaf: #1E9E4A;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+:root {
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: #141210;
+  color: #FFF4E3;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee 22s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .marquee-track,
+.group:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
